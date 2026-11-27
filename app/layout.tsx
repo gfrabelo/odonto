@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope, Tenor_Sans } from "next/font/google";
+import { Manrope } from "next/font/google";
+import { gilvan } from "@/data/gilvan";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
-import "./yohana.css";
-import "./gilvan.css";
-import "./careway.css";
-import "./steinert.css";
-import "./samara.css";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -13,30 +10,59 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-const tenor = Tenor_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-tenor",
-  weight: "400",
-});
+const gtmId = "GTM-P6TKFZQ4";
+const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${gtmId}');`;
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-cormorant",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
+const title = `${gilvan.title} | ${gilvan.name}`;
+const description = `Dentista em Santos desde ${gilvan.practiceSince}. Especialista em ${gilvan.specialties.join(" e ")} (${gilvan.cro}), com atendimento no Boqueirão.`;
 
 export const metadata: Metadata = {
-  title: "Dra. Yohana Vitoria | Odontologia & Harmonização Facial",
-  description: "Odontologia estética e harmonização facial com naturalidade em Peruíbe, SP.",
+  title,
+  description,
+  metadataBase: siteUrl,
+  alternates: siteUrl ? { canonical: "/" } : undefined,
+  robots: siteUrl ? undefined : { index: false, follow: true },
+  openGraph: {
+    title,
+    description,
+    locale: "pt_BR",
+    type: "website",
+    siteName: gilvan.name,
+    ...(siteUrl && {
+      url: "/",
+      images: [{
+        url: "/gilvan/dr-gilvan-social.jpg",
+        width: 1200,
+        height: 630,
+        alt: gilvan.name,
+      }],
+    }),
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className="scroll-smooth">
-      <body className={`${manrope.variable} ${cormorant.variable} ${tenor.variable}`}>{children}</body>
+      <head>
+        <script id="google-tag-manager" dangerouslySetInnerHTML={{ __html: gtmScript }} />
+      </head>
+      <body className={manrope.variable}>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+          <style>{".reveal { opacity: 1; transform: none; }"}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

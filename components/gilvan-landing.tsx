@@ -1,13 +1,12 @@
 "use client";
 
-import type { ClinicConfig } from "@/data/clinics";
+import { gilvan, gilvanAddress, gilvanMapUrl, gilvanServices } from "@/data/gilvan";
+import { getSaoPauloYear } from "@/lib/sao-paulo-year";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import {
   ArrowDownRight,
   ArrowRight,
   BadgeCheck,
-  CalendarDays,
-  Check,
   ChevronLeft,
   ChevronRight,
   Clock3,
@@ -27,12 +26,12 @@ import {
   Video,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { MobileNav } from "./mobile-nav";
 import { Reveal } from "./reveal";
 import { ServicesAccordion } from "./services-accordion";
 
-const navLinks = [
+const navLinks: [string, string][] = [
   ["Início", "#inicio"],
   ["Diferenciais", "#diferenciais"],
   ["Tratamentos", "#tratamentos"],
@@ -58,12 +57,21 @@ const benefits = [
     text: "Preservação máxima da estrutura dental natural sem desgastes excessivos.",
     icon: Microscope,
   },
-  {
-    title: "CRO 81.026 • Cooperado",
-    text: "Mais de 10 anos de compromisso ético e transparência em Santos.",
-    icon: BadgeCheck,
-  },
 ];
+
+const qualifications = [
+  ...gilvan.specialties.map((specialty) => `Especialista em ${specialty}`),
+  `Pós-graduado em ${gilvan.postgraduate}`,
+];
+
+function subscribeToYear(onChange: () => void) {
+  const timer = window.setInterval(onChange, 60_000);
+  window.addEventListener("focus", onChange);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", onChange);
+  };
+}
 
 const reasons = [
   {
@@ -83,7 +91,7 @@ const reasons = [
   },
   {
     title: "Explicação Detalhada",
-    text: "O Dr. Gilvan explica com calma cada fase para que você tenha 100% de segurança.",
+    text: "O Dr. Gilvan explica cada fase do tratamento e esclarece dúvidas antes de seguir.",
     icon: UsersRound,
   },
   {
@@ -146,13 +154,21 @@ const topReviews = [
   },
 ];
 
-export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
+export function GilvanLanding({ initialYear }: { initialYear: number }) {
+  const year = useSyncExternalStore(subscribeToYear, getSaoPauloYear, () => initialYear);
+  const yearsOfPractice = year - gilvan.practiceSince;
   const whatsappUrl = createWhatsAppUrl(
-    clinic.whatsapp,
+    gilvan.whatsapp,
     "Olá Dr. Gilvan! Conheci o seu consultório pelo site e gostaria de agendar uma consulta de avaliação em Santos.",
   );
-
-  const phoneCallUrl = clinic.phone ? `tel:${clinic.phone}` : `tel:${clinic.whatsapp}`;
+  const clinicBenefits = [
+    ...benefits,
+    {
+      title: `${gilvan.cro} • Cooperado`,
+      text: `${yearsOfPractice} anos de experiência em odontologia.`,
+      icon: BadgeCheck,
+    },
+  ];
 
   // Estado do Carrossel de Depoimentos com suporte responsivo preciso
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -184,27 +200,12 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
     setCurrentSlide((prev) => (prev <= 0 ? maxIndex : prev - 1));
   };
 
-  const localBusiness = {
-    "@context": "https://schema.org",
-    "@type": "Dentist",
-    name: clinic.clinicName,
-    address: clinic.address,
-    telephone: clinic.whatsappDisplay,
-    areaServed: `${clinic.city}, ${clinic.state}`,
-    ...(clinic.instagram ? { sameAs: [`https://instagram.com/${clinic.instagram.replace("@", "")}`] } : {}),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
-      />
-
       {/* 1. HEADER NO ESTILO LUMINA (WHITE GLASSMORPHISM) */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-white/85 backdrop-blur-xl">
         <div className="container-site flex h-[76px] items-center justify-between">
-          <a href="#inicio" className="group flex items-center gap-3" aria-label={`${clinic.clinicName} — início`}>
+          <a href="#inicio" className="group flex items-center gap-3" aria-label={`${gilvan.name}, início`}>
             <span className="grid size-10 place-items-center rounded-full bg-primary text-white transition-transform group-hover:-rotate-6">
               <Sparkles className="size-4" strokeWidth={2} />
             </span>
@@ -213,7 +214,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                 Dr. Gilvan Salvadori Ferro
               </strong>
               <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.19em] text-muted">
-                CRO/SP 81.026 • Santos
+                {gilvan.cro} • Santos
               </span>
             </span>
           </a>
@@ -230,10 +231,10 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
             ))}
           </nav>
 
-          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="button-primary hidden lg:inline-flex">
+          <a href={whatsappUrl} data-secao="header" target="_blank" rel="noreferrer" className="button-primary hidden lg:inline-flex">
             Agendar avaliação <ArrowRight className="size-4" />
           </a>
-          <MobileNav whatsappUrl={whatsappUrl} />
+          <MobileNav whatsappUrl={whatsappUrl} links={navLinks} />
         </div>
       </header>
 
@@ -243,22 +244,35 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
           <div className="hero-orbit hero-orbit-one" />
           <div className="hero-orbit hero-orbit-two" />
 
-          <div className="container-site grid min-h-[730px] items-center gap-6 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-10">
+          <div className="container-site grid min-h-[730px] items-center gap-6 py-9 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-10">
             {/* Coluna Texto */}
-            <div className="relative z-10 max-w-[640px] pt-4 lg:pt-0">
+            <div className="relative z-10 max-w-[640px] sm:pt-4 lg:pt-0">
               <p className="eyebrow">Odontologia Digital & Reabilitação • Santos</p>
               <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.052em] text-navy sm:text-5xl lg:text-[3.25rem] xl:text-[3.8rem]">
-                <span className="block text-balance">A precisão da odontologia digital</span>
-                <span className="block text-balance text-primary">com a segurança que você merece.</span>
+                {gilvan.title}
               </h1>
-              <p className="mt-6 max-w-lg text-base leading-7 text-muted sm:text-lg sm:leading-8">
-                Implantes com planejamento computadorizado 3D, biomimética preservadora, facetas e
-                escaneamento intraoral sem as incômodas moldagens de massinha. Atendimento humanizado e
-                consultório 100% pensado no seu conforto no Boqueirão.
-              </p>
+              <div className="mt-5 max-w-lg space-y-3 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+                <p>
+                  Cirurgião-dentista desde {gilvan.practiceSince} ({gilvan.cro}).
+                </p>
+                <ul className="grid gap-1 text-sm font-semibold leading-5 text-navy sm:text-base sm:leading-6">
+                  {qualifications.map((qualification) => (
+                    <li key={qualification} className="flex items-center gap-2.5">
+                      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
+                      {qualification}
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  Atendimento em Implantes Dentários, Próteses, Estética Dental, Periodontia, Odontologia Preventiva e Mais.
+                </p>
+                <p className="text-sm italic leading-6 sm:text-base">
+                  Na primeira consulta, avaliamos seu caso e indicamos o tratamento adequado.
+                </p>
+              </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="button-primary min-h-14 px-6">
+                <a href={whatsappUrl} data-secao="hero" target="_blank" rel="noreferrer" className="button-primary min-h-14 px-6">
                   <MessageCircle className="size-5" /> Agendar avaliação
                 </a>
                 <a href="#tratamentos" className="button-secondary min-h-14 px-6">
@@ -274,7 +288,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                   ))}
                 </div>
                 <span>
-                  <strong>Avaliação 5.0 no Google</strong> • Mais de 10 anos cuidando de sorrisos em Santos
+                  <strong>Avaliação 5.0 no Google</strong>
                 </span>
               </div>
             </div>
@@ -289,10 +303,10 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
               {/* Foto Livre do Dr. Gilvan - Sem Moldura ou Card Box */}
               <div className="relative z-10 h-full w-full max-w-[460px]">
                 <Image
-                  src="/gilvan/banner.png"
+                  src={gilvan.portrait}
                   alt="Dr. Gilvan Salvadori Ferro - Cirurgião-Dentista"
                   fill
-                  priority
+                  preload
                   unoptimized
                   className="object-contain object-bottom drop-shadow-[0_20px_35px_rgba(16,42,69,0.18)]"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -327,7 +341,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
         {/* 3. FAIXA DE BENEFÍCIOS (ESTILO LUMINA) */}
         <section id="diferenciais" aria-label="Diferenciais" className="border-b border-line bg-white">
           <div className="container-site grid sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map(({ title, text, icon: Icon }, index) => (
+            {clinicBenefits.map(({ title, text, icon: Icon }, index) => (
               <div
                 key={title}
                 className={`flex gap-4 py-7 sm:px-6 lg:py-9 ${index !== 0 ? "lg:border-l lg:border-line" : ""
@@ -351,19 +365,19 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
             <Reveal>
               <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
                 <div>
-                  <p className="eyebrow">Especialidades Clínicas</p>
+                  <p className="eyebrow">Atendimento odontológico</p>
                   <h2 className="section-title mt-5">Tratamentos avançados para seu sorriso.</h2>
                 </div>
                 <p className="max-w-lg leading-7 text-muted lg:justify-self-end">
-                  Da reabilitação com implantes guiados à odontologia biomimética, cada plano de
-                  tratamento parte de um diagnóstico digital minucioso e personalizado.
+                  De implantes e próteses a restaurações, canal, cirurgia de siso e ortodontia.
+                  Na avaliação, o Dr. Gilvan orienta você sobre as opções para o seu caso.
                 </p>
               </div>
             </Reveal>
 
             <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:gap-14">
               <Reveal>
-                <ServicesAccordion services={clinic.services} whatsappUrl={whatsappUrl} />
+                <ServicesAccordion services={gilvanServices} whatsappUrl={whatsappUrl} />
               </Reveal>
 
               <Reveal className="lg:sticky lg:top-28 lg:self-start">
@@ -379,6 +393,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                   </p>
                   <a
                     href={whatsappUrl}
+                    data-secao="duvidas"
                     target="_blank"
                     rel="noreferrer"
                     className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-navy hover:bg-ice transition"
@@ -426,7 +441,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
               <h2 className="section-title mt-5">Um espaço planejado para o seu bem-estar.</h2>
               <p className="mt-6 leading-7 text-muted">
                 Localizado no Boqueirão em Santos, nosso consultório alia tecnologia digital de última
-                geração a um ambiente acolhedor e relaxante — equipado com TV no teto para que você
+                geração a um ambiente acolhedor e relaxante, equipado com TV no teto para que você
                 se sinta seguro e confortável durante todo o procedimento.
               </p>
               <p className="mt-4 leading-7 text-muted">
@@ -446,7 +461,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                 {/* Foto 1: TV no Teto */}
                 <div className="relative row-span-2 overflow-hidden rounded-2xl sm:rounded-[28px]">
                   <Image
-                    src="/gilvan/image copy 2.png"
+                    src="/gilvan/consultorio.webp"
                     alt="Consultório com TV no teto para relaxamento"
                     fill
                     unoptimized
@@ -461,7 +476,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                 {/* Foto 2: Escaneamento 3D */}
                 <div className="relative overflow-hidden rounded-2xl sm:rounded-[28px]">
                   <Image
-                    src="/gilvan/image copy 3.png"
+                    src="/gilvan/escaneamento-3d.webp"
                     alt="Escaneamento intraoral digital 3D"
                     fill
                     unoptimized
@@ -476,7 +491,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                 {/* Foto 3: Recepção */}
                 <div className="relative overflow-hidden rounded-2xl sm:rounded-[28px]">
                   <Image
-                    src="/gilvan/image.png"
+                    src="/gilvan/recepcao.webp"
                     alt="Recepção moderna do consultório"
                     fill
                     unoptimized
@@ -496,28 +511,28 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
         <section className="bg-primary py-12 text-white md:py-16">
           <div className="container-site grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl">
-                +10 Anos
+              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
+                {yearsOfPractice} anos
               </strong>
-              <span className="mt-2 block text-sm text-white/70">de trajetória em Santos</span>
+              <span className="mt-2 block text-sm text-white/70">de atuação em odontologia</span>
             </div>
             <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl">
+              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
                 5.0 ★
               </strong>
               <span className="mt-2 block text-sm text-white/70">nota máxima no Google Maps</span>
             </div>
             <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl">
+              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
                 100% 3D
               </strong>
               <span className="mt-2 block text-sm text-white/70">fluxo óptico digital</span>
             </div>
             <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl">
+              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
                 Cooperado
               </strong>
-              <span className="mt-2 block text-sm text-white/70">CRO/SP 81.026</span>
+              <span className="mt-2 block text-sm text-white/70">{gilvan.cro}</span>
             </div>
           </div>
         </section>
@@ -532,8 +547,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                   <h2 className="section-title mt-5">Experiência, ciência e dedicação pessoal.</h2>
                 </div>
                 <p className="max-w-sm text-sm leading-6 text-muted">
-                  Especialista em Implantodontia, Biomimética e Odontologia Estética com atendimento
-                  humanizado.
+                  Especialista em {gilvan.specialties.join(" e ")} e pós-graduado em {gilvan.postgraduate}.
                 </p>
               </div>
             </Reveal>
@@ -545,7 +559,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                   <article className="group flex w-full flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-ice/40 p-5 sm:p-7">
                     <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[22px] bg-white">
                       <Image
-                        src="/gilvan/banner.png"
+                        src={gilvan.portrait}
                         alt="Dr. Gilvan Salvadori Ferro"
                         fill
                         unoptimized
@@ -558,7 +572,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                         Dr. Gilvan Salvadori Ferro
                       </h3>
                       <p className="mt-1 text-sm font-semibold text-primary">
-                        Cirurgião-Dentista • Implantes & Biomimética (CRO/SP 81.026)
+                        Cirurgião-dentista desde {gilvan.practiceSince} ({gilvan.cro})
                       </p>
                       <p className="mt-3 text-sm leading-6 text-muted">
                         Cirurgião-dentista cooperado, o Dr. Gilvan se destaca pelo cuidado atencioso e
@@ -577,7 +591,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                     <div className="grid gap-6 sm:grid-cols-[180px_1fr] items-center">
                       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-slate-900 shadow-sm">
                         <Image
-                          src="/gilvan/image copy 7.png"
+                          src="/gilvan/record-tv.webp"
                           alt="Dr. Gilvan no Balanço Geral da Record TV"
                           fill
                           unoptimized
@@ -747,6 +761,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                 </div>
                 <a
                   href={whatsappUrl}
+                  data-secao="cta-final"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-extrabold text-navy transition hover:bg-ice"
@@ -769,19 +784,30 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                 prazer receber você.
               </p>
               <div className="mt-9 space-y-6">
-                <ContactRow icon={MapPin} title="Endereço" lines={[clinic.address]} />
+                <ContactRow icon={MapPin} title="Endereço" lines={[gilvanAddress]} />
                 <ContactRow
                   icon={Phone}
                   title="Telefone & WhatsApp"
-                  lines={[
-                    `WhatsApp: ${clinic.whatsappDisplay}`,
-                    clinic.phoneDisplay ? `Telefone fixo: ${clinic.phoneDisplay}` : "",
-                  ].filter(Boolean)}
-                />
-                {clinic.hours && <ContactRow icon={Clock3} title="Horários" lines={clinic.hours} />}
-                {clinic.instagram && (
-                  <ContactRow icon={Instagram} title="Instagram" lines={[clinic.instagram]} />
-                )}
+                  lines={[`WhatsApp: ${gilvan.whatsappDisplay}`]}
+                >
+                  <p className="mt-1 text-sm leading-6 text-muted">
+                    Telefone fixo:{" "}
+                    <a href={`tel:${gilvan.phone}`} className="font-semibold text-primary underline underline-offset-2">
+                      {gilvan.phoneDisplay}
+                    </a>
+                  </p>
+                </ContactRow>
+                <ContactRow icon={Clock3} title="Horários" lines={gilvan.hours} />
+                <ContactRow icon={Instagram} title="Instagram">
+                  <a
+                    href={gilvan.instagramUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 inline-block text-sm leading-6 text-primary underline underline-offset-2"
+                  >
+                    {gilvan.instagram}
+                  </a>
+                </ContactRow>
               </div>
             </Reveal>
 
@@ -793,15 +819,13 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
                     <MapPin className="size-7" />
                   </span>
                   <strong className="mt-6 block text-xl text-navy">
-                    {clinic.city} — {clinic.state}
+                    {gilvan.city}, {gilvan.state}
                   </strong>
                   <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted">
-                    {clinic.address}
+                    {gilvanAddress}
                   </p>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                      clinic.address,
-                    )}`}
+                    href={gilvanMapUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="button-secondary mt-7 bg-white"
@@ -819,13 +843,13 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
       <footer className="bg-navy py-10 text-white">
         <div className="container-site flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xl font-extrabold tracking-[-0.03em]">{clinic.clinicName}</p>
+            <p className="text-xl font-extrabold tracking-[-0.03em]">{gilvan.name}</p>
             <p className="mt-2 text-xs text-white/50">
               Implantodontia, Biomimética e Odontologia Digital no Boqueirão • Santos/SP.
             </p>
           </div>
           <div className="text-xs text-white/45">
-            <p>© {new Date().getFullYear()} Dr. Gilvan Salvadori Ferro • CRO/SP 81.026</p>
+            <p>© {year} {gilvan.name} • {gilvan.cro}</p>
             <p className="mt-1">Atendimento humanizado com hora marcada.</p>
           </div>
         </div>
@@ -834,6 +858,7 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
       {/* 13. WHATSAPP FLUTUANTE (ESTILO LUMINA) */}
       <a
         href={whatsappUrl}
+        data-secao="flutuante"
         target="_blank"
         rel="noreferrer"
         aria-label="Agendar pelo WhatsApp"
@@ -848,11 +873,13 @@ export function GilvanLanding({ clinic }: { clinic: ClinicConfig }) {
 function ContactRow({
   icon: Icon,
   title,
-  lines,
+  lines = [],
+  children,
 }: {
   icon: typeof MapPin;
   title: string;
-  lines: string[];
+  lines?: string[];
+  children?: ReactNode;
 }) {
   return (
     <div className="flex gap-4">
@@ -866,6 +893,7 @@ function ContactRow({
             {line}
           </p>
         ))}
+        {children}
       </div>
     </div>
   );
