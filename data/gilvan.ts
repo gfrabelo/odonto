@@ -27,70 +27,63 @@ export type Service = {
   section: string;
   name: string;
   description: string;
-  image?: string;
 };
 
 export const gilvanServices: Service[] = [
   {
     section: "tratamento-implantes",
-    name: "Implantes Dentários & Reabilitação Oral",
+    name: "Implantes Dentários e Reabilitação Oral",
     description:
-      "Planejamento 3D computadorizado para repor dentes perdidos com estabilidade, conforto mastigatório e harmonia estética.",
-    image: "/gilvan/implantes.webp",
+      "Planejamento digital para repor dentes perdidos. Os implantes servem de apoio para próteses e são indicados após a avaliação da saúde bucal.",
   },
   {
     section: "tratamento-escaneamento",
-    name: "Escaneamento Intraoral Digital 3D",
+    name: "Escaneamento Intraoral 3D",
     description:
-      "Zero moldagens convencionais com massinha. Mapeamento óptico digital de alta definição, rápido e 100% confortável.",
-    image: "/gilvan/escaneamento-3d.webp",
+      "Uma câmera pequena registra os dentes e a gengiva para criar um modelo digital em 3D. Em muitos casos, o escaneamento pode substituir a moldagem com massinha.",
   },
   {
     section: "tratamento-biomimetica",
     name: "Biomimética Odontológica",
     description:
-      "Filosofia avançada de preservação estrutural que recria a biomecânica natural dos dentes sem desgastes agressivos.",
-    image: "/gilvan/biomimetica.webp",
+      "Abordagem restauradora que busca preservar o máximo possível da parte saudável do dente e recuperar sua função.",
   },
   {
     section: "tratamento-facetas",
-    name: "Facetas & Lentes de Contato em Porcelana",
+    name: "Facetas e Lentes de Contato em Porcelana",
     description:
-      "Personalização de cor, forma e textura com porcelanas ultrafinas, valorizando sua expressão sem artificialidade.",
-    image: "/gilvan/facetas.webp",
+      "Lâminas de porcelana feitas sob medida para cobrir a parte da frente dos dentes e ajustar sua cor ou forma. Na consulta, o Dr. Gilvan avalia se elas são indicadas para o seu caso.",
   },
   {
     section: "tratamento-periodontia",
-    name: "Periodontia & Saúde Gengival",
+    name: "Periodontia e Saúde da Gengiva",
     description:
-      "Cuidado especializado dos tecidos de sustentação e plástica gengival para estabilidade biológica e alinhamento do sorriso.",
-    image: "/gilvan/consultorio.webp",
+      "Avaliação e tratamento da gengiva e dos tecidos que sustentam os dentes. Sangramento e retração da gengiva são alguns dos sinais que podem ser avaliados na consulta.",
   },
   {
     section: "tratamento-preventiva",
-    name: "Odontologia Integrada & Preventiva",
+    name: "Odontologia Integrada e Preventiva",
     description:
-      "Acompanhamento continuado, profilaxia profunda e diagnósticos precoces para preservar sua saúde oral por décadas.",
-    image: "/gilvan/recepcao.webp",
+      "Consultas de rotina, limpeza profissional e orientações de higiene bucal. O acompanhamento ajuda a identificar cáries e alterações na gengiva mais cedo.",
   },
   {
     section: "tratamento-siso",
     name: "Cirurgia de Siso",
-    description: "Avaliação dos dentes do siso e planejamento da extração quando indicada.",
+    description: "O Dr. Gilvan avalia a posição dos sisos e a saúde ao redor deles. Quando há indicação de extração, ele explica como será o procedimento.",
   },
   {
     section: "tratamento-restauracoes",
     name: "Restaurações Dentárias",
-    description: "Reconstrução de dentes afetados por cáries ou fraturas para recuperar sua forma e função.",
+    description: "A restauração recompõe a parte do dente danificada por cárie ou fratura. O material e a técnica dependem da avaliação do dente.",
   },
   {
     section: "tratamento-canal",
     name: "Tratamento de Canal",
-    description: "Tratamento da parte interna do dente quando a polpa está inflamada ou infectada, com o objetivo de preservar o dente.",
+    description: "Tratamento da parte interna do dente quando a polpa está inflamada ou infectada. O objetivo é preservar o dente sempre que possível.",
   },
   {
     section: "tratamento-ortodontia",
     name: "Ortodontia",
-    description: "Avaliação do alinhamento dos dentes e da mordida para planejar o tratamento ortodôntico.",
+    description: "Avaliação de dentes desalinhados, espaços entre os dentes e problemas na mordida. O plano ortodôntico é definido conforme as necessidades de cada caso.",
   },
 ];

@@ -2,7 +2,6 @@
 
 import type { Service } from "@/data/gilvan";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export function ServicesAccordion({
@@ -37,48 +36,34 @@ export function ServicesAccordion({
             <button
               type="button"
               onClick={() => setActive(isOpen ? null : service.section)}
-              className="flex w-full items-center gap-4 py-5 text-left md:py-6"
+              className="flex w-full items-center gap-3 rounded-lg py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4 md:py-6"
               aria-expanded={isOpen}
               aria-controls={panelId}
             >
-              <span className="w-8 text-xs font-bold tracking-[0.1em] text-primary">
+              <span aria-hidden="true" className="w-6 shrink-0 text-xs font-bold tracking-[0.1em] text-primary sm:w-8">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="flex-1 text-lg font-bold tracking-[-0.02em] text-navy md:text-xl">
                 {service.name}
               </span>
               <ChevronDown
-                className={`size-5 text-primary transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                aria-hidden="true"
+                className={`size-5 shrink-0 text-primary transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
               />
             </button>
-            <div id={panelId} className={`accordion-grid ${isOpen ? "is-open" : ""}`}>
+            <div id={panelId} inert={!isOpen} className={`accordion-grid ${isOpen ? "is-open" : ""}`}>
               <div className="overflow-hidden">
-                <div className={`grid gap-5 pb-6 md:pl-12 ${service.image ? "md:grid-cols-[210px_1fr]" : ""}`}>
-                  {service.image && (
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl md:aspect-[4/3]">
-                      <Image
-                        src={service.image}
-                        alt={`Tratamento de ${service.name}`}
-                        fill
-                        unoptimized
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 210px"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-col items-start justify-center md:max-w-md">
-                    <p className="leading-7 text-muted">{service.description}</p>
-                    <a
-                      href={whatsappUrl}
-                      data-secao={service.section}
-                      tabIndex={isOpen ? undefined : -1}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-primary hover:text-navy"
-                    >
-                      Quero saber mais <ArrowUpRight className="size-4" />
-                    </a>
-                  </div>
+                <div className="mb-5 rounded-2xl border border-line bg-white px-4 py-4 sm:ml-12 sm:px-5">
+                  <p className="max-w-[64ch] leading-7 text-muted">{service.description}</p>
+                  <a
+                    href={whatsappUrl}
+                    data-secao={service.section}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex min-h-11 items-center gap-2 rounded text-sm font-extrabold text-primary hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    Tirar dúvidas pelo WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>

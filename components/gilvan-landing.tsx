@@ -363,14 +363,11 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
         <section id="tratamentos" className="section-space bg-canvas">
           <div className="container-site">
             <Reveal>
-              <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
-                <div>
-                  <p className="eyebrow">Atendimento odontológico</p>
-                  <h2 className="section-title mt-5">Tratamentos avançados para seu sorriso.</h2>
-                </div>
-                <p className="max-w-lg leading-7 text-muted lg:justify-self-end">
-                  De implantes e próteses a restaurações, canal, cirurgia de siso e ortodontia.
-                  Na avaliação, o Dr. Gilvan orienta você sobre as opções para o seu caso.
+              <div className="mb-8">
+                <h2 className="section-title">Tratamentos odontológicos</h2>
+                <p className="mt-4 max-w-[64ch] leading-7 text-muted">
+                  Conheça os tratamentos do consultório. Na primeira consulta, o Dr. Gilvan
+                  avalia seu caso e explica quais opções fazem sentido para você.
                 </p>
               </div>
             </Reveal>
@@ -388,8 +385,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                     Dúvidas sobre o seu caso?
                   </h3>
                   <p className="mt-4 text-sm leading-6 text-white/65">
-                    O Dr. Gilvan e sua equipe estão à disposição para esclarecer tudo pelo WhatsApp com
-                    atenção e clareza.
+                    A equipe pode esclarecer dúvidas sobre o atendimento e ajudar a marcar sua avaliação.
                   </p>
                   <a
                     href={whatsappUrl}
@@ -552,12 +548,12 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
               </div>
             </Reveal>
 
-            <div className="mt-12 grid gap-8 lg:grid-cols-12 items-stretch">
+            <div className="mt-12 grid gap-8 lg:grid-cols-2">
               {/* Card Dr. Gilvan */}
-              <div className="lg:col-span-6 flex">
-                <Reveal className="w-full flex">
-                  <article className="group flex w-full flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-ice/40 p-5 sm:p-7">
-                    <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[22px] bg-white">
+              <div className="flex">
+                <Reveal className="flex w-full">
+                  <article className="group w-full overflow-hidden rounded-[28px] border border-line bg-ice/40 p-5 sm:p-7">
+                    <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[22px] bg-white lg:aspect-[5/4]">
                       <Image
                         src={gilvan.portrait}
                         alt="Dr. Gilvan Salvadori Ferro"
@@ -584,41 +580,41 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                 </Reveal>
               </div>
 
-              {/* Card Autoridade / Mídia Record TV (Em proporção 3:4 vertical real nítida) */}
-              <div className="lg:col-span-6 flex">
-                <Reveal className="w-full flex">
-                  <div className="flex w-full flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-canvas p-5 sm:p-7">
-                    <div className="grid gap-6 sm:grid-cols-[180px_1fr] items-center">
-                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-slate-900 shadow-sm">
+              {/* Card da entrevista no Balanço Geral */}
+              <div className="flex">
+                <Reveal className="flex w-full">
+                  <article className="w-full overflow-hidden rounded-[28px] border border-line bg-canvas p-5 sm:p-7">
+                    <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] lg:grid-cols-1">
+                      <figure className="relative aspect-[3/4] w-full overflow-hidden rounded-[22px] bg-slate-900 lg:aspect-[5/4]">
                         <Image
                           src="/gilvan/record-tv.webp"
                           alt="Dr. Gilvan no Balanço Geral da Record TV"
                           fill
                           unoptimized
-                          className="object-cover object-top"
-                          sizes="(max-width: 640px) 100vw, 200px"
+                          className="object-cover object-top lg:object-[center_68%]"
+                          sizes="(min-width: 1240px) 506px, (min-width: 1024px) 42vw, (min-width: 640px) 180px, 100vw"
                         />
-                        <div className="absolute bottom-2 left-2 right-2 rounded-lg bg-navy/85 px-2 py-1 text-[10px] font-bold text-white text-center backdrop-blur">
-                          <Video className="size-3 inline mr-1 text-sky-400" />
+                        <figcaption className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-navy/90 px-2.5 py-1.5 text-xs font-bold text-white">
+                          <Video className="size-3.5 text-sky-400" aria-hidden="true" />
                           Record TV
-                        </div>
-                      </div>
+                        </figcaption>
+                      </figure>
 
-                      <div>
+                      <div className="px-1">
                         <span className="rounded-full bg-ice px-3 py-1 text-xs font-bold text-primary">
                           Entrevista Balanço Geral
                         </span>
-                        <h4 className="mt-3 text-lg font-extrabold text-navy leading-snug">
+                        <h3 className="mt-3 text-xl font-extrabold leading-snug text-navy">
                           Referência em saúde bucal na Baixada Santista
-                        </h4>
-                        <p className="mt-2 text-xs leading-5 text-muted">
+                        </h3>
+                        <p className="mt-2 text-sm leading-6 text-muted">
                           Convidado para esclarecer temas de saúde oral, implantes e prevenção em
                           emissoras de TV, reforçando sua credibilidade clínica e compromisso ético.
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-5 border-t border-line grid grid-cols-2 gap-4 text-xs">
+                    <div className="mt-6 grid grid-cols-2 gap-4 border-t border-line px-1 pt-5 text-xs">
                       <div>
                         <strong className="text-navy block font-bold">Diagnóstico Claro</strong>
                         <span className="text-muted text-[11px]">Transparência em cada indicação</span>
@@ -628,7 +624,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                         <span className="text-muted text-[11px]">Padrões rigorosos de excelência</span>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 </Reveal>
               </div>
             </div>
