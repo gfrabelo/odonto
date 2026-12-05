@@ -40,7 +40,6 @@ import { ServicesAccordion } from "./services-accordion";
 
 const navLinks: [string, string][] = [
   ["Início", "#inicio"],
-  ["Diferenciais", "#diferenciais"],
   ["Tratamentos", "#tratamentos"],
   ["A Clínica", "#clinica"],
   ["Sobre o Dr.", "#sobre"],
@@ -69,7 +68,13 @@ const benefits = [
 
 const qualifications = [
   ...gilvan.specialties.map((specialty) => `Especialista em ${specialty}`),
-  `Pós-graduado em ${gilvan.postgraduate}`,
+  `Pós-graduando em ${gilvan.postgraduate}`,
+];
+
+const aboutQualifications = [
+  `Cirurgião-dentista desde ${gilvan.practiceSince}`,
+  ...qualifications,
+  ...gilvan.additionalFormation,
 ];
 
 function subscribeToYear(onChange: () => void) {
@@ -84,7 +89,7 @@ function subscribeToYear(onChange: () => void) {
 const reasons = [
   {
     title: "Diagnóstico Digital 3D",
-    text: "Tecnologia de ponta para planejar cada etapa com precisão milimétrica.",
+    text: "Tecnologia de ponta para planejar cada etapa com precisão.",
     icon: Microscope,
   },
   {
@@ -109,49 +114,64 @@ const reasons = [
   },
 ];
 
-// Curadoria das melhores avaliações do Google
+const googleReviewsUrl =
+  "https://www.google.com/search?q=dr+gilvan+salvadori#lrd=0x94ce039056fb58bd:0xec88531f680cd3b4,1,,,,";
+
+// Curadoria das melhores avaliações reais do Google, ordenadas por equilíbrio visual
 const topReviews = [
   {
-    name: "Giulia Baraçal",
-    detail: "5 avaliações • 2 fotos no Google",
-    badge: "Conforto do Paciente",
-    text: "O Dr Gilvan é muito atencioso e cuidadoso do início ao fim. Indico para todos que eu conheço!! O consultório é 100% pensado no conforto do paciente 😁",
+    name: "Luis Antonio Valente Traslatti",
+    detail: "Paciente há 18 anos • Google",
+    badge: "Implantes • 18 Anos",
+    text: "Já fazem 18 anos que conheço o Dr Gilvan, um excelente profissional de ótima qualidade e só tenho a elogiar o seu serviço. Cobra preços justos e apresenta serviços de primeira linha. Se você precisa de implantes com alguém de qualidade e de alta confiança e conhecimento, indico o Dr Gilvan.",
+  },
+  {
+    name: "Erika Moura Pereira",
+    detail: "Paciente há mais de 20 anos • 12 avaliações",
+    badge: "Calma & Prevenção",
+    text: "O Dr. Gilvan me acompanha há mais de 20 anos. Ir ao dentista sempre foi algo que me causava incômodo, mas, depois que comecei a me consultar com ele, passamos a trabalhar com prevenção. O Dr. Gilvan transmite muita calma e paciência, o que faz toda a diferença para mim.",
+  },
+  {
+    name: "Adriana Teles Faria",
+    detail: "7 avaliações • 14 fotos no Google",
+    badge: "Estética Natural",
+    text: "Minha experiência foi excelente, secretária muito simpática, espaço agradável, fui muito bem atendida pelo Dr. Gilvan, profissional maravilhoso. O trabalho que ele fez ficou perfeito, foi troca de um pivô, o dente ficou tão lindo que parece verdadeiro, muito obrigado Dr Gilvan.",
+  },
+  {
+    name: "Angela Rodrigues",
+    detail: "5 avaliações • 6 fotos no Google",
+    badge: "Cirurgia & Pontualidade",
+    text: "Dr. Gilvan é um ótimo dentista, excelente cirurgião, bastante calmo, atencioso, sempre pontual sem atraso em seus atendimentos, está bem localizado em uma ótima sala, bem organizada, limpa e pra completar tem a Lourdes sua assistente que sempre nos recepciona com um lindo sorriso no rosto.",
   },
   {
     name: "Vladimir Souza",
-    detail: "Local Guide • 5 avaliações no Google",
-    badge: "Local Guide",
-    text: "Dr. Gilvan estou muito satisfeito com seu trabalho de odontologia, porque é um doutor detalhista, gosta de explicar sobre o tratamento a ser feito para que nós pacientes tenham segurança do seu trabalho. Isso é muito importante.",
-  },
-  {
-    name: "Erci Vieira Soares Manelice",
-    detail: "Avaliação no Google",
-    badge: "Implantes Dentários",
-    text: "Foi maravilhoso como sempre, o atendimento e o resultado do meu tratamento... depois dos implantes, estou bastante feliz... o meu sorriso mostra o belo trabalho feito pelo Dr. GILVAN SALVADORI FERRO. Só tenho que agradecer a ele e a sua competente equipe.",
+    detail: "Local Guide • 5 avaliações • 3 fotos",
+    badge: "Explicação Detalhada",
+    text: "Dr. Gilvan estou muito satisfeito com seu trabalho de odontologia, porque é um doutor detalhista, gosta de explicar sobre o tratamento a ser feito para que nós pacientes tenhamos segurança do seu trabalho. Isso é muito importante.",
   },
   {
     name: "Fátima Marinelli",
     detail: "Paciente há anos • Google",
-    badge: "Fidelidade & Confiança",
-    text: "Nestes anos todos que sou paciente do dr Gilvan, desde o implante até uma simples limpeza semestral, só tenho que agradecer o profissionalismo, competência, acolhimento e empatia.",
+    badge: "Implante & Cuidado",
+    text: "Nestes anos todos que sou paciente do dr Gilvan, desde o implante até uma simples limpeza semestral, só tenho que agradecer o profissionalismo, competência, acolhimento e empatia. Foi um anjo que surgiu no meu caminho e me devolveu a alegria de sorrir.",
   },
   {
-    name: "Sérgio Perassoli",
-    detail: "5 avaliações no Google",
-    badge: "Paciente Frequente",
-    text: "Excelente profissional. Faço minhas consultas com ele há anos e sempre fui muito bem atendido. Competente, atencioso e transmite confiança. Recomendo!",
+    name: "Raquel Silva",
+    detail: "Local Guide • 21 avaliações no Google",
+    badge: "Implantes sem Dor",
+    text: "Profissional excepcional, fiz dois implantes foi tudo ótimo, sem dor, sem inchaço, recomendo.",
   },
   {
-    name: "Cássio Rodrigues",
-    detail: "6 avaliações • 1 foto no Google",
-    badge: "Diagnóstico Preciso",
-    text: "Dr Gilvan, um excelente profissional, fez um diagnóstico preciso e detalhou cada etapa do tratamento. O consultório além de muito bem equipado tem um ambiente excelente e agradável. Super indico.",
+    name: "Nelson Paz",
+    detail: "7 avaliações no Google",
+    badge: "Periodontia",
+    text: "Parabéns pelo trabalho! Sempre fazendo trabalhos excepcionais! Se não fosse por você eu teria perdido os dentes, pois entrei com problema de muito sangramento e hoje não tenho mais nada.",
   },
   {
-    name: "M. Barreira",
-    detail: "Paciente há mais de 10 anos • Google",
-    badge: "Mais de 10 Anos",
-    text: "Sou paciente há mais de dez anos e, ao longo de todo esse período, sempre fui atendido com elevado profissionalismo, cuidado, atenção e zelo. O trabalho realizado demonstra competência técnica e dedicação.",
+    name: "Giulia Baraçal",
+    detail: "7 avaliações • 3 fotos no Google",
+    badge: "Conforto do Paciente",
+    text: "O Dr Gilvan é muito atencioso e cuidadoso do início ao fim. Indico para todos que eu conheço!! O consultório é 100% pensado no conforto do paciente 😁",
   },
 ];
 
@@ -450,13 +470,17 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
               <p className="eyebrow">Estrutura & Conforto</p>
               <h2 className="section-title mt-5">Um espaço planejado para o seu bem-estar.</h2>
               <p className="mt-6 leading-7 text-muted">
-                Localizado no Boqueirão em Santos, nosso consultório alia tecnologia digital de última
-                geração a um ambiente acolhedor e relaxante, equipado com TV no teto para que você
-                se sinta seguro e confortável durante todo o procedimento.
+                Localizado no Boqueirão, em Santos, nosso consultório foi planejado para oferecer
+                conforto, acolhimento e tecnologia em cada etapa do atendimento.
               </p>
               <p className="mt-4 leading-7 text-muted">
-                Sem moldagens incômodas com massa: todo o mapeamento é feito por escaneamento intraoral
-                3D em segundos.
+                Contamos com equipamentos modernos, recursos digitais e um ambiente cuidadosamente
+                preparado para proporcionar uma experiência tranquila e segura.
+              </p>
+              <p className="mt-4 leading-7 text-muted">
+                A tecnologia também está presente no planejamento dos tratamentos, com escaneamento
+                intraoral 3D, que permite registrar dentes e gengivas digitalmente, substituindo as
+                moldagens tradicionais em muitos casos.
               </p>
               <a
                 href="#contato"
@@ -519,60 +543,78 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
 
         {/* 7. FAIXA DE ESTATÍSTICAS (ESTILO LUMINA - BG PRIMARY) */}
         <section className="bg-primary py-12 text-white md:py-16">
-          <div className="container-site grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
+          <div className="container-site grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+            <div className="border-l border-white/25 pl-5">
+              <strong className="block whitespace-nowrap text-3xl font-extrabold tracking-[-0.04em] lg:text-[1.45rem] xl:text-[1.85rem]">
                 {yearsOfPractice} anos
               </strong>
-              <span className="mt-2 block text-sm text-white/70">de atuação em odontologia</span>
+              <span className="mt-2 block text-sm leading-snug text-white/75">
+                de atuação em odontologia
+              </span>
             </div>
-            <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
+            <div className="border-l border-white/25 pl-5">
+              <strong className="block whitespace-nowrap text-3xl font-extrabold tracking-[-0.04em] lg:text-[1.45rem] xl:text-[1.85rem]">
                 5.0 ★
               </strong>
-              <span className="mt-2 block text-sm text-white/70">nota máxima no Google Maps</span>
+              <span className="mt-2 block text-sm leading-snug text-white/75">
+                nota máxima no Google Maps
+              </span>
             </div>
-            <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
-                100% 3D
+            <div className="border-l border-white/25 pl-5">
+              <strong className="block whitespace-nowrap text-3xl font-extrabold tracking-[-0.04em] lg:text-[1.45rem] xl:text-[1.85rem]">
+                Fluxo Digital
               </strong>
-              <span className="mt-2 block text-sm text-white/70">fluxo óptico digital</span>
+              <span className="mt-2 block text-sm leading-snug text-white/75">
+                escaneamento intraoral 3D
+              </span>
             </div>
-            <div className="border-l border-white/25 pl-6">
-              <strong className="block text-4xl font-extrabold tracking-[-0.05em] md:text-5xl lg:text-4xl xl:text-5xl">
-                Cooperado
+            <div className="border-l border-white/25 pl-5">
+              <strong className="block whitespace-nowrap text-3xl font-extrabold tracking-[-0.04em] lg:text-[1.45rem] xl:text-[1.85rem]">
+                Uniodonto
               </strong>
-              <span className="mt-2 block text-sm text-white/70">{gilvan.cro}</span>
+              <span className="mt-2 block text-sm leading-snug text-white/75">
+                Cooperado (implantes e próteses)
+              </span>
+            </div>
+            <div className="border-l border-white/25 pl-5 sm:col-span-2 lg:col-span-1">
+              <strong className="block whitespace-nowrap text-3xl font-extrabold tracking-[-0.04em] lg:text-[1.45rem] xl:text-[1.85rem]">
+                Petros
+              </strong>
+              <span className="mt-2 block text-sm leading-snug text-white/75">
+                Credenciado (implantes)
+              </span>
             </div>
           </div>
         </section>
 
-        {/* 8. SOBRE O DR. GILVAN (BLOCO ÚNICO EDITORIAL) */}
+        {/* 8. SOBRE O DR. GILVAN (BLOCO ÚNICO EDITORIAL + CREDENCIAMENTOS) */}
         <section id="sobre" className="section-space bg-white">
           <div className="container-site">
             <Reveal>
               <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
                 <div>
                   <p className="eyebrow">Responsável Técnico</p>
-                  <h2 className="section-title mt-5">Experiência, ciência e dedicação pessoal.</h2>
+                  <h2 className="section-title mt-5 max-w-2xl">
+                    Experiência, conhecimento e compromisso com a odontologia.
+                  </h2>
                 </div>
                 <p className="max-w-sm text-sm leading-6 text-muted">
-                  Especialista em {gilvan.specialties.join(" e ")} e pós-graduado em {gilvan.postgraduate}.
+                  Especialista em {gilvan.specialties.join(" e ")} e pós-graduando em {gilvan.postgraduate}.
                 </p>
               </div>
             </Reveal>
 
             <Reveal className="mt-12">
               <article className="group grid items-center gap-8 overflow-hidden rounded-[32px] border border-line bg-ice/45 p-5 sm:p-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 lg:p-10">
-                {/* Foto do Dr. Gilvan */}
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[24px] bg-white shadow-soft sm:aspect-[5/4] lg:aspect-[4/4.3]">
+                {/* Foto cirúrgica do Dr. Gilvan */}
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px] bg-navy shadow-soft sm:aspect-[4/4.3]">
                   <Image
-                    src={gilvan.portrait}
-                    alt="Dr. Gilvan Salvadori Ferro"
+                    src="/gilvan/dr-gilvan-cirurgia.webp"
+                    alt="Dr. Gilvan Salvadori Ferro em atendimento cirúrgico"
                     fill
                     unoptimized
-                    className="object-contain object-bottom transition duration-700 group-hover:scale-[1.02]"
-                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 100vw, 440px"
                   />
                   <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-navy/90 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur">
                     <BadgeCheck className="size-3.5 text-sky-300" aria-hidden="true" />
@@ -594,39 +636,23 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                   </p>
 
                   <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-[15px]">
-                    Cirurgião-dentista cooperado, o Dr. Gilvan se destaca pelo cuidado atencioso e
-                    por explicar cada etapa com calma e clareza para que o paciente tenha total
-                    segurança em todas as decisões clínicas.
+                    O Dr. Gilvan se destaca pelo cuidado atencioso e por explicar cada etapa com
+                    calma e clareza para que o paciente tenha total segurança em todas as decisões
+                    clínicas.
                   </p>
 
                   {/* Formação & Especialidades */}
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {qualifications.map((qualification) => (
-                      <span
+                  <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                    {aboutQualifications.map((qualification) => (
+                      <li
                         key={qualification}
-                        className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-navy"
+                        className="flex items-center gap-2.5 rounded-2xl border border-line bg-white px-3.5 py-2.5 text-xs font-bold text-navy"
                       >
-                        <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+                        <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
                         {qualification}
-                      </span>
+                      </li>
                     ))}
-                  </div>
-
-                  {/* Pilares Clínicos */}
-                  <div className="mt-7 grid grid-cols-2 gap-6 border-t border-line pt-6 text-xs sm:max-w-md">
-                    <div>
-                      <strong className="block font-extrabold text-navy">Diagnóstico Claro</strong>
-                      <span className="mt-0.5 block text-[11px] text-muted">
-                        Transparência em cada indicação
-                      </span>
-                    </div>
-                    <div>
-                      <strong className="block font-extrabold text-navy">Cooperado Ativo</strong>
-                      <span className="mt-0.5 block text-[11px] text-muted">
-                        Padrões rigorosos de excelência
-                      </span>
-                    </div>
-                  </div>
+                  </ul>
 
                   {/* CTAs */}
                   <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -651,6 +677,65 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                   </div>
                 </div>
               </article>
+            </Reveal>
+
+            {/* Credenciamentos em destaque (Uniodonto & Petrobras) */}
+            <Reveal className="mt-8">
+              <div className="relative overflow-hidden rounded-[30px] bg-navy p-6 text-white shadow-soft sm:p-8 lg:p-10">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full border border-white/10"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-24 left-1/3 size-56 rounded-full border border-white/5"
+                />
+
+                <div className="relative flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.19em] text-sky-300">
+                      Convênios & Credenciamentos
+                    </p>
+                    <h3 className="mt-2 text-xl font-extrabold tracking-[-0.025em] text-white sm:text-2xl">
+                      Atendimento credenciado em Implantodontia e Prótese
+                    </h3>
+                  </div>
+                  <a
+                    href={whatsappUrl}
+                    data-secao="credenciamentos"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-300 transition hover:text-white"
+                  >
+                    Consultar cobertura pelo WhatsApp <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className="relative mt-6 grid gap-4 md:grid-cols-2">
+                  {gilvan.accreditations.map((accreditation) => (
+                    <div
+                      key={accreditation.name}
+                      className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm transition hover:border-sky-300/40 hover:bg-white/[0.1]"
+                    >
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-white shadow-sm">
+                        <BadgeCheck className="size-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.16em] text-sky-300">
+                          {accreditation.label}
+                        </span>
+                        <strong className="mt-0.5 block text-base font-extrabold tracking-[-0.015em] text-white sm:text-lg">
+                          {accreditation.name}
+                          <span className="font-semibold text-white/75"> • {accreditation.area}</span>
+                        </strong>
+                        <p className="mt-1.5 text-sm leading-6 text-white/75">
+                          {accreditation.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -700,7 +785,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
 
             {/* Carrossel Interativo Sem Buracos */}
             <div className="relative mt-14">
-              <div className="overflow-hidden">
+              <div className="-my-4 overflow-hidden py-4">
                 <div
                   className="flex transition-transform duration-500 ease-out"
                   style={{
@@ -713,7 +798,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                       className="flex-shrink-0 px-2.5 sm:px-3"
                       style={{ width: `${100 / visibleCount}%` }}
                     >
-                      <blockquote className="flex h-full min-h-[260px] flex-col justify-between rounded-[24px] border border-line bg-white p-6 sm:p-7 shadow-soft">
+                      <blockquote className="flex h-full min-h-[260px] flex-col justify-between rounded-[24px] border border-line bg-white p-6 shadow-[0_8px_24px_-12px_rgba(12,41,69,0.12)] sm:p-7">
                         <div>
                           <div className="flex items-center justify-between">
                             <Quote className="size-7 text-primary" />
@@ -732,15 +817,15 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                           </p>
                         </div>
 
-                        <div className="mt-6 border-t border-line pt-4 flex items-center justify-between">
-                          <div>
-                            <strong className="text-sm text-navy block font-bold">
+                        <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4">
+                          <div className="min-w-0">
+                            <strong className="block truncate text-sm font-bold text-navy">
                               {testimonial.name}
                             </strong>
-                            <span className="text-[11px] text-muted">{testimonial.detail}</span>
+                            <span className="block truncate text-[11px] text-muted">{testimonial.detail}</span>
                           </div>
                           {testimonial.badge && (
-                            <span className="rounded-full bg-ice px-2.5 py-0.5 text-[10px] font-bold text-primary">
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-ice px-2.5 py-0.5 text-[10px] font-bold text-primary">
                               {testimonial.badge}
                             </span>
                           )}
@@ -784,6 +869,18 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                 >
                   <ChevronRight className="size-5" />
                 </button>
+              </div>
+
+              <div className="mt-7 text-center">
+                <a
+                  href={googleReviewsUrl}
+                  data-secao="avaliacoes-google"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-xs font-extrabold text-navy shadow-sm transition hover:border-primary hover:text-primary"
+                >
+                  Ver todas as avaliações no Google <ArrowRight className="size-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
@@ -840,14 +937,19 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                   lines={[`WhatsApp: ${gilvan.whatsappDisplay}`]}
                 >
                   <p className="mt-1 text-sm leading-6 text-muted">
-                    Telefone fixo:{" "}
-                    <a
-                      href={`tel:${gilvan.phone}`}
-                      data-secao="telefone-fixo"
-                      className="font-semibold text-primary underline underline-offset-2"
-                    >
-                      {gilvan.phoneDisplay}
-                    </a>
+                    Telefones fixos:{" "}
+                    {gilvan.phones.map((landline, idx) => (
+                      <span key={landline.href}>
+                        {idx > 0 && " • "}
+                        <a
+                          href={`tel:${landline.href}`}
+                          data-secao={`telefone-fixo-${idx + 1}`}
+                          className="font-semibold text-primary underline underline-offset-2"
+                        >
+                          {landline.display}
+                        </a>
+                      </span>
+                    ))}
                   </p>
                 </ContactRow>
                 <ContactRow icon={Clock3} title="Horários" lines={gilvan.hours} />
@@ -866,26 +968,37 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
             </Reveal>
 
             <Reveal>
-              <div className="relative grid min-h-[450px] place-items-center overflow-hidden rounded-[30px] border border-line bg-ice p-8 text-center">
-                <div className="map-grid absolute inset-0 opacity-50" />
-                <div className="relative">
-                  <span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-white shadow-soft">
-                    <MapPin className="size-7" />
-                  </span>
-                  <strong className="mt-6 block text-xl text-navy">
-                    {gilvan.city}, {gilvan.state}
-                  </strong>
-                  <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted">
-                    {gilvanAddress}
-                  </p>
+              <div className="flex h-full min-h-[450px] flex-col overflow-hidden rounded-[30px] border border-line bg-white shadow-soft">
+                <div className="relative min-h-[340px] flex-1 bg-ice">
+                  <iframe
+                    title="Mapa interativo do consultório Dr. Gilvan Salvadori Ferro — Unique Offices, Boqueirão, Santos"
+                    src="https://maps.google.com/maps?ll=-23.9654171,-46.3233438&z=16&t=m&output=embed"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                    className="h-full min-h-[340px] w-full border-0"
+                  />
+                </div>
+                <div className="flex flex-col gap-3 border-t border-line bg-canvas px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-primary text-white">
+                      <MapPin className="size-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <strong className="block text-sm font-extrabold text-navy">
+                        Unique Offices • {gilvan.neighborhood}, {gilvan.city}
+                      </strong>
+                      <span className="block text-xs text-muted">{gilvan.street}</span>
+                    </div>
+                  </div>
                   <a
                     href={gilvanMapUrl}
                     data-secao="mapa"
                     target="_blank"
                     rel="noreferrer"
-                    className="button-secondary mt-7 bg-white"
+                    className="button-secondary shrink-0 bg-white px-4 py-2.5 text-xs"
                   >
-                    Ver no Google Maps <ArrowRight className="size-4" />
+                    Abrir rotas no Maps <ArrowRight className="size-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>

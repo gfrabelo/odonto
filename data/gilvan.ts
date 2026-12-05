@@ -4,14 +4,36 @@ export const gilvan = {
   practiceSince: 2003,
   cro: "CRO-SP 81.026",
   specialties: ["Implantodontia", "Periodontia"],
-  postgraduate: "Psicologia Estética",
+  postgraduate: "Odontologia Estética",
+  additionalFormation: [
+    "Experiência em Reabilitação Oral",
+    "Formação em Biomimética",
+  ],
+  accreditations: [
+    {
+      label: "Cooperado Convênio",
+      name: "Uniodonto",
+      area: "Implantes e Prótese",
+      description: "Cooperado convênio Uniodonto na área de Implantes e Prótese Dentária.",
+    },
+    {
+      label: "Credenciado",
+      name: "Petrobras (Petros)",
+      area: "Implantodontia",
+      description: "Profissional credenciado Petrobras (Petros) na área de Implantodontia.",
+    },
+  ],
   city: "Santos",
   state: "SP",
   street: "Av. Conselheiro Nébias, 703, conjuntos 1202 e 1203",
   neighborhood: "Boqueirão",
   postalCode: "11045-003",
-  phone: "+551332844516",
-  phoneDisplay: "(13) 3284-4516",
+  phone: "+551332862967",
+  phoneDisplay: "(13) 3286-2967",
+  phones: [
+    { href: "+551332862967", display: "(13) 3286-2967" },
+    { href: "+551332844516", display: "(13) 3284-4516" },
+  ],
   whatsapp: "5513991629130",
   whatsappDisplay: "(13) 99162-9130",
   instagram: "@dr.gilvansf_",
@@ -123,11 +145,25 @@ export type ServiceVideoHighlight = {
   label: string;
 };
 
+export type ClinicalCaseStep = {
+  shortLabel: string;
+  title: string;
+  description: string;
+  imageSrc: string;
+};
+
+export type ClinicalCase = {
+  title: string;
+  badge: string;
+  steps: ClinicalCaseStep[];
+};
+
 export type Service = {
   section: string;
   name: string;
   description: string;
   videoHighlight?: ServiceVideoHighlight;
+  clinicalCase?: ClinicalCase;
 };
 
 export const gilvanServices: Service[] = [
@@ -135,95 +171,144 @@ export const gilvanServices: Service[] = [
     section: "tratamento-implantes",
     name: "Implantes Dentários e Reabilitação Oral",
     description:
-      "Planejamento digital para repor dentes perdidos. Os implantes servem de apoio para próteses e são indicados após a avaliação da saúde bucal.",
+      "Recupere seu sorriso, sua segurança e a capacidade de mastigar bem. Os implantes dentários substituem as raízes dos dentes perdidos e servem de apoio para dentes artificiais fixos/próteses. Cada tratamento é planejado de acordo com as necessidades do paciente, buscando devolver função, conforto e estética ao sorriso.",
+  },
+  {
+    section: "tratamento-cirurgia-guiada",
+    name: "Cirurgia Guiada para Implantes Dentários",
+    description:
+      "Tecnologia que permite planejar a posição dos implantes por meio de exames e planejamento digital. Com o auxílio de um guia cirúrgico personalizado, a instalação dos implantes é realizada com maior previsibilidade e precisão, de acordo com as características de cada caso.",
     videoHighlight: {
       videoId: "tecnologia-implantes",
       startSeconds: 122,
-      label: "Ver Dr. Gilvan explicando cirurgia guiada na Record TV (02:02)",
+      label: "Ver na TV • 02:02",
     },
+  },
+  {
+    section: "tratamento-enxerto-osseo",
+    name: "Enxerto Ósseo e Regeneração Óssea",
+    description:
+      "Procedimentos que têm como objetivo recuperar ou aumentar o volume ósseo da região onde há perda de osso, criando melhores condições para a instalação de implantes dentários. O planejamento é individualizado e pode envolver diferentes técnicas de enxertia, de acordo com a necessidade de cada paciente.",
   },
   {
     section: "tratamento-escaneamento",
     name: "Escaneamento Intraoral 3D",
     description:
-      "Uma câmera pequena registra os dentes e a gengiva para criar um modelo digital em 3D. Em muitos casos, o escaneamento pode substituir a moldagem com massinha.",
+      "Com uma pequena câmera, capturamos imagens dos dentes e da gengiva, criando um modelo digital em 3D da sua boca. O procedimento é rápido, confortável e, em muitos casos, substitui as moldagens tradicionais com massa, proporcionando mais precisão e agilidade no planejamento dos tratamentos.",
     videoHighlight: {
       videoId: "tecnologia-implantes",
       startSeconds: 236,
-      label: "Ver demonstração do Scanner 3D na Record TV (03:56)",
+      label: "Ver na TV • 03:56",
     },
   },
   {
     section: "tratamento-biomimetica",
     name: "Biomimética Odontológica",
     description:
-      "Abordagem restauradora que busca preservar o máximo possível da parte saudável do dente e recuperar sua função.",
+      "Tratamentos que buscam devolver ao dente sua aparência e função natural, preservando ao máximo a estrutura saudável. Utilizamos materiais e técnicas modernas para restaurar os dentes de forma conservadora, respeitando suas características naturais.",
+    clinicalCase: {
+      title: "Caso clínico • Recuperação dental",
+      badge: "Caso real • 5 etapas",
+      steps: [
+        {
+          shortLabel: "Caso inicial",
+          title: "Caso inicial",
+          description: "Dente com grande destruição coronal.",
+          imageSrc: "/gilvan/casos/biomimetica-01.webp",
+        },
+        {
+          shortLabel: "Limpeza",
+          title: "Limpeza e remoção da cárie",
+          description: "Limpeza e remoção de tecido infectado e cariado sob isolamento absoluto.",
+          imageSrc: "/gilvan/casos/biomimetica-02.webp",
+        },
+        {
+          shortLabel: "Biobase",
+          title: "Biobase e preparo cavitário",
+          description: "Biobase e preparo cavitário preservando ao máximo a estrutura dental.",
+          imageSrc: "/gilvan/casos/biomimetica-03.webp",
+        },
+        {
+          shortLabel: "Scanner 3D",
+          title: "Escaneamento digital 3D",
+          description: "Escaneamento digital para confecção de coroa em porcelana.",
+          imageSrc: "/gilvan/casos/biomimetica-04.webp",
+        },
+        {
+          shortLabel: "Resultado",
+          title: "Coroa de porcelana cimentada",
+          description:
+            "Coroa de porcelana cimentada, reabilitando o dente e devolvendo a função mastigatória.",
+          imageSrc: "/gilvan/casos/biomimetica-05.webp",
+        },
+      ],
+    },
   },
   {
     section: "tratamento-facetas",
     name: "Facetas e Lentes de Contato em Porcelana",
     description:
-      "Lâminas de porcelana feitas sob medida para cobrir a parte da frente dos dentes e ajustar sua cor ou forma. Na consulta, o Dr. Gilvan avalia se elas são indicadas para o seu caso.",
+      "Lâminas finas de porcelana, feitas sob medida, que recobrem a parte da frente dos dentes e permitem melhorar sua cor, formato e proporção. O planejamento é individualizado para alcançar um sorriso harmônico e natural, sempre respeitando as características de cada paciente.",
     videoHighlight: {
       videoId: "bruxismo-esporte",
       startSeconds: 378,
-      label: "Ver cuidados com lentes em porcelana na Record TV (06:18)",
+      label: "Ver na TV • 06:18",
     },
   },
   {
     section: "tratamento-periodontia",
     name: "Periodontia e Saúde da Gengiva",
     description:
-      "Avaliação e tratamento da gengiva e dos tecidos que sustentam os dentes. Sangramento e retração da gengiva são alguns dos sinais que podem ser avaliados na consulta.",
+      "Tratamentos para prevenir e cuidar de problemas que afetam a gengiva e o osso que sustentam os dentes. Sangramento, mau hálito, inchaço e retração gengival podem ser sinais de doenças periodontais. O diagnóstico e o tratamento adequados ajudam a preservar seus dentes e manter a saúde bucal.",
     videoHighlight: {
       videoId: "prevencao-gengiva",
       startSeconds: 402,
-      label: "Ver explicação sobre sangramento e gengiva na Record TV (06:42)",
+      label: "Ver na TV • 06:42",
     },
   },
   {
     section: "tratamento-preventiva",
     name: "Odontologia Integrada e Preventiva",
     description:
-      "Consultas de rotina, limpeza profissional e orientações de higiene bucal. O acompanhamento ajuda a identificar cáries e alterações na gengiva mais cedo.",
+      "Cuidar da saúde bucal é também prevenir problemas antes que eles apareçam. Realizamos consultas de rotina, limpeza profissional, aplicação de flúor e orientações de higiene bucal. O acompanhamento periódico permite identificar precocemente cáries e outras alterações, ajudando a manter dentes e gengivas saudáveis.",
     videoHighlight: {
       videoId: "prevencao-gengiva",
       startSeconds: 268,
-      label: "Ver alerta sobre cárie silenciosa na Record TV (04:28)",
+      label: "Ver na TV • 04:28",
     },
   },
   {
     section: "tratamento-siso",
     name: "Cirurgia de Siso",
     description:
-      "O Dr. Gilvan avalia a posição dos sisos e a saúde ao redor deles. Quando há indicação de extração, ele explica como será o procedimento.",
+      "A extração dos dentes do siso pode ser necessária quando eles estão mal posicionados, causam dor, inflamação ou prejudicam os dentes vizinhos. A avaliação clínica e os exames de imagem permitem planejar a cirurgia com segurança e definir a melhor abordagem para cada paciente.",
     videoHighlight: {
       videoId: "bruxismo-esporte",
       startSeconds: 198,
-      label: "Ver explicação sobre inflamação no siso na Record TV (03:18)",
+      label: "Ver na TV • 03:18",
     },
   },
   {
     section: "tratamento-restauracoes",
     name: "Restaurações Dentárias",
     description:
-      "A restauração recompõe a parte do dente danificada por cárie ou fratura. O material e a técnica dependem da avaliação do dente.",
+      "Recuperamos dentes danificados por cáries, fraturas ou desgastes, devolvendo sua forma, função e aparência natural. Utilizamos materiais estéticos e técnicas adequadas para cada caso, preservando ao máximo a estrutura saudável do dente.",
   },
   {
     section: "tratamento-canal",
-    name: "Tratamento de Canal",
+    name: "Tratamento de Canal (Endodontia)",
     description:
-      "Tratamento da parte interna do dente quando a polpa está inflamada ou infectada. O objetivo é preservar o dente sempre que possível.",
+      "Tratamento indicado quando a parte interna do dente (polpa) está inflamada ou infectada. O objetivo é eliminar a infecção, aliviar a dor e preservar o dente natural. O procedimento é realizado por especialistas em Endodontia que atuam em parceria com nossa clínica, garantindo atendimento especializado e integrado.",
   },
   {
     section: "tratamento-ortodontia",
     name: "Ortodontia",
     description:
-      "Avaliação de dentes desalinhados, espaços entre os dentes e problemas na mordida. O plano ortodôntico é definido conforme as necessidades de cada caso.",
+      "Tratamentos para corrigir o alinhamento dos dentes e melhorar a mordida, contribuindo para um sorriso mais harmônico e funcional. Oferecemos opções de aparelhos ortodônticos tradicionais e alinhadores transparentes, que movimentam os dentes de forma gradual e discreta. Os tratamentos são realizados por ortodontistas parceiros da clínica, com planejamento individualizado para cada paciente.",
     videoHighlight: {
       videoId: "tecnologia-implantes",
       startSeconds: 340,
-      label: "Ver como funcionam os alinhadores digitais na Record TV (05:40)",
+      label: "Ver na TV • 05:40",
     },
   },
 ];

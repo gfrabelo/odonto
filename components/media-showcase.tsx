@@ -22,9 +22,19 @@ export const MediaShowcase = forwardRef<MediaShowcaseHandle, MediaShowcaseProps>
     const [currentTime, setCurrentTime] = useState(0);
 
     const videoRef = useRef<HTMLVideoElement | null>(null);
+    const playerStageRef = useRef<HTMLDivElement | null>(null);
     const pendingSeekRef = useRef<number | null>(null);
 
     const activeVideo = videos.find((v) => v.id === activeVideoId) ?? videos[0];
+
+    const scrollToPlayerIfNeeded = () => {
+      const el = playerStageRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < 84 || rect.bottom > window.innerHeight) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
 
     const startPlayback = (videoId: string, startSeconds = 0) => {
       const isSameMountedVideo = videoId === activeVideoId && isPlaying && videoRef.current;
@@ -33,6 +43,7 @@ export const MediaShowcase = forwardRef<MediaShowcaseHandle, MediaShowcaseProps>
         videoRef.current.currentTime = startSeconds;
         setCurrentTime(startSeconds);
         void videoRef.current.play().catch(() => {});
+        scrollToPlayerIfNeeded();
         return;
       }
 
@@ -40,12 +51,15 @@ export const MediaShowcase = forwardRef<MediaShowcaseHandle, MediaShowcaseProps>
       setCurrentTime(startSeconds);
       setActiveVideoId(videoId);
       setIsPlaying(true);
+      scrollToPlayerIfNeeded();
     };
 
     const selectEpisodePreview = (videoId: string) => {
       if (videoId === activeVideoId) {
         if (!isPlaying) {
           startPlayback(videoId, 0);
+        } else {
+          scrollToPlayerIfNeeded();
         }
         return;
       }
@@ -56,6 +70,7 @@ export const MediaShowcase = forwardRef<MediaShowcaseHandle, MediaShowcaseProps>
         pendingSeekRef.current = null;
         setCurrentTime(0);
         setActiveVideoId(videoId);
+        scrollToPlayerIfNeeded();
       }
     };
 
@@ -88,7 +103,10 @@ export const MediaShowcase = forwardRef<MediaShowcaseHandle, MediaShowcaseProps>
           className="overflow-hidden rounded-[28px] border border-line bg-white p-3.5 shadow-soft sm:p-5"
         >
           {/* Palco 16:9: Carrega 0 bytes de vídeo até o clique (Facade Pattern) */}
-          <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-navy">
+          <div
+            ref={playerStageRef}
+            className="relative aspect-video w-full scroll-mt-24 overflow-hidden rounded-[20px] bg-navy"
+          >
             {isPlaying ? (
               <video
                 key={activeVideo.id}

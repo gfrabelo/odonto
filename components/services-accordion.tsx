@@ -1,8 +1,9 @@
 "use client";
 
 import type { Service } from "@/data/gilvan";
-import { ArrowUpRight, ChevronDown, Play } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Layers, Play } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ClinicalCaseStepper } from "./clinical-case-stepper";
 
 export function ServicesAccordion({
   services,
@@ -45,8 +46,14 @@ export function ServicesAccordion({
               <span aria-hidden="true" className="w-6 shrink-0 text-xs font-bold tracking-[0.1em] text-primary sm:w-8">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="flex-1 text-lg font-bold tracking-[-0.02em] text-navy md:text-xl">
-                {service.name}
+              <span className="flex flex-1 flex-wrap items-center gap-2 text-lg font-bold tracking-[-0.02em] text-navy md:text-xl">
+                <span>{service.name}</span>
+                {service.clinicalCase && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-ice px-2.5 py-0.5 text-[11px] font-extrabold tracking-normal text-primary">
+                    <Layers className="size-3" aria-hidden="true" />
+                    {service.clinicalCase.badge}
+                  </span>
+                )}
               </span>
               <ChevronDown
                 aria-hidden="true"
@@ -58,7 +65,14 @@ export function ServicesAccordion({
                 <div className="mb-5 rounded-2xl border border-line bg-white px-4 py-4 sm:ml-12 sm:px-5">
                   <p className="max-w-[64ch] leading-7 text-muted">{service.description}</p>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {service.clinicalCase && (
+                    <ClinicalCaseStepper
+                      clinicalCase={service.clinicalCase}
+                      isVisible={isOpen}
+                    />
+                  )}
+
+                  <div className="mt-4 flex flex-col items-start gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                     <a
                       href={whatsappUrl}
                       data-secao={service.section}
@@ -78,7 +92,7 @@ export function ServicesAccordion({
                             service.videoHighlight!.startSeconds,
                           )
                         }
-                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ice/70 px-3.5 py-1.5 text-xs font-bold text-navy transition hover:border-primary hover:bg-ice hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-ice/80 px-3.5 py-2 text-xs font-bold text-navy transition hover:border-primary hover:bg-ice hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <Play className="size-3 fill-primary text-primary" aria-hidden="true" />
                         {service.videoHighlight.label}

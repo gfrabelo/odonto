@@ -44,7 +44,7 @@ export default function Home() {
         "@id": personId,
         name: gilvan.name,
         jobTitle: "Cirurgião-dentista",
-        description: `Cirurgião-dentista desde ${gilvan.practiceSince}, especialista em ${gilvan.specialties.join(" e ")} e pós-graduado em ${gilvan.postgraduate}.`,
+        description: `Cirurgião-dentista desde ${gilvan.practiceSince}, especialista em ${gilvan.specialties.join(" e ")} e pós-graduando em ${gilvan.postgraduate}.`,
         identifier: {
           "@type": "PropertyValue",
           propertyID: "CRO-SP",
