@@ -1,6 +1,12 @@
 "use client";
 
-import { gilvan, gilvanAddress, gilvanMapUrl, gilvanServices } from "@/data/gilvan";
+import {
+  gilvan,
+  gilvanAddress,
+  gilvanMapUrl,
+  gilvanMediaVideos,
+  gilvanServices,
+} from "@/data/gilvan";
 import { getSaoPauloYear } from "@/lib/sao-paulo-year";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import {
@@ -16,6 +22,7 @@ import {
   MessageCircle,
   Microscope,
   Phone,
+  Play,
   Quote,
   Scan,
   ShieldCheck,
@@ -23,10 +30,10 @@ import {
   Star,
   Tv,
   UsersRound,
-  Video,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { MediaShowcase, type MediaShowcaseHandle } from "./media-showcase";
 import { MobileNav } from "./mobile-nav";
 import { Reveal } from "./reveal";
 import { ServicesAccordion } from "./services-accordion";
@@ -37,6 +44,7 @@ const navLinks: [string, string][] = [
   ["Tratamentos", "#tratamentos"],
   ["A Clínica", "#clinica"],
   ["Sobre o Dr.", "#sobre"],
+  ["Na Mídia", "#midia"],
   ["Depoimentos", "#depoimentos"],
   ["Contato", "#contato"],
 ];
@@ -108,49 +116,42 @@ const topReviews = [
     detail: "5 avaliações • 2 fotos no Google",
     badge: "Conforto do Paciente",
     text: "O Dr Gilvan é muito atencioso e cuidadoso do início ao fim. Indico para todos que eu conheço!! O consultório é 100% pensado no conforto do paciente 😁",
-    doctorReply: "Muito obrigado pelo carinho e pela confiança!",
   },
   {
     name: "Vladimir Souza",
     detail: "Local Guide • 5 avaliações no Google",
     badge: "Local Guide",
     text: "Dr. Gilvan estou muito satisfeito com seu trabalho de odontologia, porque é um doutor detalhista, gosta de explicar sobre o tratamento a ser feito para que nós pacientes tenham segurança do seu trabalho. Isso é muito importante.",
-    doctorReply: "Vladimir, obrigado pelas palavras! Fico feliz em saber que se sentiu seguro durante o tratamento. Sempre procuro explicar cada etapa com calma.",
   },
   {
     name: "Erci Vieira Soares Manelice",
     detail: "Avaliação no Google",
     badge: "Implantes Dentários",
     text: "Foi maravilhoso como sempre, o atendimento e o resultado do meu tratamento... depois dos implantes, estou bastante feliz... o meu sorriso mostra o belo trabalho feito pelo Dr. GILVAN SALVADORI FERRO. Só tenho que agradecer a ele e a sua competente equipe.",
-    doctorReply: "Erci, muito obrigado pela confiança durante todo o tratamento! Fico feliz em saber que os implantes devolveram não apenas o seu sorriso, mas também sua autoestima!",
   },
   {
     name: "Fátima Marinelli",
     detail: "Paciente há anos • Google",
     badge: "Fidelidade & Confiança",
     text: "Nestes anos todos que sou paciente do dr Gilvan, desde o implante até uma simples limpeza semestral, só tenho que agradecer o profissionalismo, competência, acolhimento e empatia.",
-    doctorReply: "Obrigado pela avaliação Fátima! Saber que contribuí para devolver sua alegria de sorrir é uma das maiores recompensas da minha profissão!",
   },
   {
     name: "Sérgio Perassoli",
     detail: "5 avaliações no Google",
     badge: "Paciente Frequente",
     text: "Excelente profissional. Faço minhas consultas com ele há anos e sempre fui muito bem atendido. Competente, atencioso e transmite confiança. Recomendo!",
-    doctorReply: "Sérgio, obrigado pela avaliação! Conte sempre comigo, grande abraço!",
   },
   {
     name: "Cássio Rodrigues",
     detail: "6 avaliações • 1 foto no Google",
     badge: "Diagnóstico Preciso",
     text: "Dr Gilvan, um excelente profissional, fez um diagnóstico preciso e detalhou cada etapa do tratamento. O consultório além de muito bem equipado tem um ambiente excelente e agradável. Super indico.",
-    doctorReply: "Muito obrigado pela avaliação! Acredito que informação e confiança caminham juntas. Grande abraço!",
   },
   {
     name: "M. Barreira",
     detail: "Paciente há mais de 10 anos • Google",
     badge: "Mais de 10 Anos",
     text: "Sou paciente há mais de dez anos e, ao longo de todo esse período, sempre fui atendido com elevado profissionalismo, cuidado, atenção e zelo. O trabalho realizado demonstra competência técnica e dedicação.",
-    doctorReply: "Maurício obrigado pela confiança ao longo desses anos! É muito gratificante acompanhar um paciente por tanto tempo e saber que meu trabalho transmite segurança!",
   },
 ];
 
@@ -169,6 +170,15 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
       icon: BadgeCheck,
     },
   ];
+
+  // Referência para controlar o player de vídeos pelos atalhos da página
+  const mediaShowcaseRef = useRef<MediaShowcaseHandle | null>(null);
+
+  const handleWatchVideo = (videoId: string, startSeconds = 0) => {
+    mediaShowcaseRef.current?.playAt(videoId, startSeconds);
+    const playerEl = document.getElementById("midia-player") ?? document.getElementById("midia");
+    playerEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   // Estado do Carrossel de Depoimentos com suporte responsivo preciso
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -219,7 +229,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Navegação principal">
             {navLinks.map(([label, href]) => (
               <a
                 key={href}
@@ -374,7 +384,11 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
 
             <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:gap-14">
               <Reveal>
-                <ServicesAccordion services={gilvanServices} whatsappUrl={whatsappUrl} />
+                <ServicesAccordion
+                  services={gilvanServices}
+                  whatsappUrl={whatsappUrl}
+                  onWatchVideo={handleWatchVideo}
+                />
               </Reveal>
 
               <Reveal className="lg:sticky lg:top-28 lg:self-start">
@@ -533,7 +547,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
           </div>
         </section>
 
-        {/* 8. SOBRE O DR. GILVAN & AUTORIDADE NA MÍDIA (ESTILO LUMINA) */}
+        {/* 8. SOBRE O DR. GILVAN (BLOCO ÚNICO EDITORIAL) */}
         <section id="sobre" className="section-space bg-white">
           <div className="container-site">
             <Reveal>
@@ -548,86 +562,125 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
               </div>
             </Reveal>
 
-            <div className="mt-12 grid gap-8 lg:grid-cols-2">
-              {/* Card Dr. Gilvan */}
-              <div className="flex">
-                <Reveal className="flex w-full">
-                  <article className="group w-full overflow-hidden rounded-[28px] border border-line bg-ice/40 p-5 sm:p-7">
-                    <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[22px] bg-white lg:aspect-[5/4]">
-                      <Image
-                        src={gilvan.portrait}
-                        alt="Dr. Gilvan Salvadori Ferro"
-                        fill
-                        unoptimized
-                        className="object-contain object-bottom transition duration-700 group-hover:scale-[1.02]"
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                      />
+            <Reveal className="mt-12">
+              <article className="group grid items-center gap-8 overflow-hidden rounded-[32px] border border-line bg-ice/45 p-5 sm:p-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 lg:p-10">
+                {/* Foto do Dr. Gilvan */}
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[24px] bg-white shadow-soft sm:aspect-[5/4] lg:aspect-[4/4.3]">
+                  <Image
+                    src={gilvan.portrait}
+                    alt="Dr. Gilvan Salvadori Ferro"
+                    fill
+                    unoptimized
+                    className="object-contain object-bottom transition duration-700 group-hover:scale-[1.02]"
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                  />
+                  <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-navy/90 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur">
+                    <BadgeCheck className="size-3.5 text-sky-300" aria-hidden="true" />
+                    {gilvan.cro} • Desde {gilvan.practiceSince}
+                  </span>
+                </div>
+
+                {/* Conteúdo Editorial Unificado */}
+                <div className="px-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-primary shadow-sm">
+                    {yearsOfPractice} anos de atuação em Santos
+                  </span>
+
+                  <h3 className="mt-4 text-2xl font-extrabold tracking-[-0.03em] text-navy sm:text-3xl">
+                    Dr. Gilvan Salvadori Ferro
+                  </h3>
+                  <p className="mt-1.5 text-sm font-semibold text-primary">
+                    Cirurgião-dentista desde {gilvan.practiceSince} ({gilvan.cro})
+                  </p>
+
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-[15px]">
+                    Cirurgião-dentista cooperado, o Dr. Gilvan se destaca pelo cuidado atencioso e
+                    por explicar cada etapa com calma e clareza para que o paciente tenha total
+                    segurança em todas as decisões clínicas.
+                  </p>
+
+                  {/* Formação & Especialidades */}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {qualifications.map((qualification) => (
+                      <span
+                        key={qualification}
+                        className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-navy"
+                      >
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+                        {qualification}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Pilares Clínicos */}
+                  <div className="mt-7 grid grid-cols-2 gap-6 border-t border-line pt-6 text-xs sm:max-w-md">
+                    <div>
+                      <strong className="block font-extrabold text-navy">Diagnóstico Claro</strong>
+                      <span className="mt-0.5 block text-[11px] text-muted">
+                        Transparência em cada indicação
+                      </span>
                     </div>
-                    <div className="px-1 pt-6">
-                      <h3 className="text-xl font-extrabold tracking-[-0.02em] text-navy">
-                        Dr. Gilvan Salvadori Ferro
-                      </h3>
-                      <p className="mt-1 text-sm font-semibold text-primary">
-                        Cirurgião-dentista desde {gilvan.practiceSince} ({gilvan.cro})
-                      </p>
-                      <p className="mt-3 text-sm leading-6 text-muted">
-                        Cirurgião-dentista cooperado, o Dr. Gilvan se destaca pelo cuidado atencioso e
-                        por explicar cada etapa com calma e clareza para que o paciente tenha total
-                        segurança em todas as decisões clínicas.
-                      </p>
+                    <div>
+                      <strong className="block font-extrabold text-navy">Cooperado Ativo</strong>
+                      <span className="mt-0.5 block text-[11px] text-muted">
+                        Padrões rigorosos de excelência
+                      </span>
                     </div>
-                  </article>
-                </Reveal>
+                  </div>
+
+                  {/* CTAs */}
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <a
+                      href={whatsappUrl}
+                      data-secao="sobre"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="button-primary"
+                    >
+                      <MessageCircle className="size-4" aria-hidden="true" />
+                      Agendar avaliação
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleWatchVideo(gilvanMediaVideos[0].id, 0)}
+                      className="button-secondary bg-white"
+                    >
+                      <Play className="size-3.5 fill-primary text-primary" aria-hidden="true" />
+                      Assistir entrevistas na TV
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 8B. VITRINE INTERATIVA NA MÍDIA (3 ENTREVISTAS RECORD TV - FACADE ZERO-BYTE LOAD) */}
+        <section id="midia" className="section-space border-y border-line bg-ice/55">
+          <div className="container-site">
+            <Reveal>
+              <div className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+                <div>
+                  <p className="eyebrow">Dr. Gilvan na Mídia</p>
+                  <h2 className="section-title mt-5 max-w-2xl">
+                    Assista às entrevistas ao vivo na Record TV.
+                  </h2>
+                </div>
+                <p className="max-w-md text-sm leading-6 text-muted">
+                  Tire suas dúvidas ouvindo o próprio Dr. Gilvan explicar como funcionam os
+                  tratamentos digitais. Clique em um assunto específico abaixo do vídeo para pular
+                  direto ao ponto.
+                </p>
               </div>
+            </Reveal>
 
-              {/* Card da entrevista no Balanço Geral */}
-              <div className="flex">
-                <Reveal className="flex w-full">
-                  <article className="w-full overflow-hidden rounded-[28px] border border-line bg-canvas p-5 sm:p-7">
-                    <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] lg:grid-cols-1">
-                      <figure className="relative aspect-[3/4] w-full overflow-hidden rounded-[22px] bg-slate-900 lg:aspect-[5/4]">
-                        <Image
-                          src="/gilvan/record-tv.webp"
-                          alt="Dr. Gilvan no Balanço Geral da Record TV"
-                          fill
-                          unoptimized
-                          className="object-cover object-top lg:object-[center_68%]"
-                          sizes="(min-width: 1240px) 506px, (min-width: 1024px) 42vw, (min-width: 640px) 180px, 100vw"
-                        />
-                        <figcaption className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-navy/90 px-2.5 py-1.5 text-xs font-bold text-white">
-                          <Video className="size-3.5 text-sky-400" aria-hidden="true" />
-                          Record TV
-                        </figcaption>
-                      </figure>
-
-                      <div className="px-1">
-                        <span className="rounded-full bg-ice px-3 py-1 text-xs font-bold text-primary">
-                          Entrevista Balanço Geral
-                        </span>
-                        <h3 className="mt-3 text-xl font-extrabold leading-snug text-navy">
-                          Referência em saúde bucal na Baixada Santista
-                        </h3>
-                        <p className="mt-2 text-sm leading-6 text-muted">
-                          Convidado para esclarecer temas de saúde oral, implantes e prevenção em
-                          emissoras de TV, reforçando sua credibilidade clínica e compromisso ético.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-6 grid grid-cols-2 gap-4 border-t border-line px-1 pt-5 text-xs">
-                      <div>
-                        <strong className="text-navy block font-bold">Diagnóstico Claro</strong>
-                        <span className="text-muted text-[11px]">Transparência em cada indicação</span>
-                      </div>
-                      <div>
-                        <strong className="text-navy block font-bold">Cooperado Ativo</strong>
-                        <span className="text-muted text-[11px]">Padrões rigorosos de excelência</span>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              </div>
-            </div>
+            <Reveal>
+              <MediaShowcase
+                ref={mediaShowcaseRef}
+                videos={gilvanMediaVideos}
+                whatsappNumber={gilvan.whatsapp}
+              />
+            </Reveal>
           </div>
         </section>
 
@@ -788,7 +841,11 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                 >
                   <p className="mt-1 text-sm leading-6 text-muted">
                     Telefone fixo:{" "}
-                    <a href={`tel:${gilvan.phone}`} className="font-semibold text-primary underline underline-offset-2">
+                    <a
+                      href={`tel:${gilvan.phone}`}
+                      data-secao="telefone-fixo"
+                      className="font-semibold text-primary underline underline-offset-2"
+                    >
                       {gilvan.phoneDisplay}
                     </a>
                   </p>
@@ -797,6 +854,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                 <ContactRow icon={Instagram} title="Instagram">
                   <a
                     href={gilvan.instagramUrl}
+                    data-secao="instagram"
                     target="_blank"
                     rel="noreferrer"
                     className="mt-1 inline-block text-sm leading-6 text-primary underline underline-offset-2"
@@ -822,6 +880,7 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
                   </p>
                   <a
                     href={gilvanMapUrl}
+                    data-secao="mapa"
                     target="_blank"
                     rel="noreferrer"
                     className="button-secondary mt-7 bg-white"

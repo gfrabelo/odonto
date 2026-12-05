@@ -1,15 +1,17 @@
 "use client";
 
 import type { Service } from "@/data/gilvan";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function ServicesAccordion({
   services,
   whatsappUrl,
+  onWatchVideo,
 }: {
   services: Service[];
   whatsappUrl: string;
+  onWatchVideo?: (videoId: string, startSeconds: number) => void;
 }) {
   const [active, setActive] = useState<string | null>(services[0]?.section ?? null);
 
@@ -55,15 +57,34 @@ export function ServicesAccordion({
               <div className="overflow-hidden">
                 <div className="mb-5 rounded-2xl border border-line bg-white px-4 py-4 sm:ml-12 sm:px-5">
                   <p className="max-w-[64ch] leading-7 text-muted">{service.description}</p>
-                  <a
-                    href={whatsappUrl}
-                    data-secao={service.section}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-2 inline-flex min-h-11 items-center gap-2 rounded text-sm font-extrabold text-primary hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    Tirar dúvidas pelo WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <a
+                      href={whatsappUrl}
+                      data-secao={service.section}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-10 items-center gap-2 rounded text-sm font-extrabold text-primary hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      Tirar dúvidas pelo WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </a>
+
+                    {service.videoHighlight && onWatchVideo && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onWatchVideo(
+                            service.videoHighlight!.videoId,
+                            service.videoHighlight!.startSeconds,
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ice/70 px-3.5 py-1.5 text-xs font-bold text-navy transition hover:border-primary hover:bg-ice hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <Play className="size-3 fill-primary text-primary" aria-hidden="true" />
+                        {service.videoHighlight.label}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

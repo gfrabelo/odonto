@@ -1,10 +1,11 @@
 import { GilvanLanding } from "@/components/gilvan-landing";
-import { gilvan, gilvanMapUrl, gilvanServices } from "@/data/gilvan";
+import { gilvan, gilvanMapUrl, gilvanMediaVideos, gilvanServices } from "@/data/gilvan";
 import { getSaoPauloYear } from "@/lib/sao-paulo-year";
 import { siteUrl } from "@/lib/site-url";
 
 export default function Home() {
   const dentistId = siteUrl ? new URL("#consultorio", siteUrl).href : "#consultorio";
+  const personId = siteUrl ? new URL("#dr-gilvan", siteUrl).href : "#dr-gilvan";
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -40,6 +41,7 @@ export default function Home() {
       },
       {
         "@type": "Person",
+        "@id": personId,
         name: gilvan.name,
         jobTitle: "Cirurgião-dentista",
         description: `Cirurgião-dentista desde ${gilvan.practiceSince}, especialista em ${gilvan.specialties.join(" e ")} e pós-graduado em ${gilvan.postgraduate}.`,
@@ -52,6 +54,17 @@ export default function Home() {
         sameAs: [gilvan.instagramUrl],
         workLocation: { "@id": dentistId },
       },
+      ...gilvanMediaVideos.map((video) => ({
+        "@type": "VideoObject",
+        name: `${video.title} — ${gilvan.name} na Record TV`,
+        description: video.description,
+        duration: video.isoDuration,
+        uploadDate: `${video.uploadDate}T12:30:00-03:00`,
+        inLanguage: "pt-BR",
+        thumbnailUrl: siteUrl ? new URL(video.posterSrc, siteUrl).href : video.posterSrc,
+        contentUrl: siteUrl ? new URL(video.videoSrc, siteUrl).href : video.videoSrc,
+        actor: { "@id": personId },
+      })),
     ],
   };
 

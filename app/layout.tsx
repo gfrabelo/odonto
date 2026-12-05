@@ -24,23 +24,28 @@ export const metadata: Metadata = {
   title,
   description,
   metadataBase: siteUrl,
-  alternates: siteUrl ? { canonical: "/" } : undefined,
-  robots: siteUrl ? undefined : { index: false, follow: true },
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
     locale: "pt_BR",
     type: "website",
     siteName: gilvan.name,
-    ...(siteUrl && {
-      url: "/",
-      images: [{
+    url: "/",
+    images: [
+      {
         url: "/gilvan/dr-gilvan-social.jpg",
         width: 1200,
         height: 630,
         alt: gilvan.name,
-      }],
-    }),
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/gilvan/dr-gilvan-social.jpg"],
   },
 };
 
