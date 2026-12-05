@@ -241,8 +241,8 @@ export const MediaShowcase = forwardRef<MediaShowcaseHandle, MediaShowcaseProps>
           </div>
         </div>
 
-        {/* COLUNA LATERAL: PLAYLIST DAS 3 PARTICIPAÇÕES NA RECORD TV */}
-        <div className="flex flex-col gap-3.5">
+        {/* COLUNA LATERAL: PLAYLIST DAS 3 PARTICIPAÇÕES NA RECORD TV (STICKY NO DESKTOP) */}
+        <aside className="flex flex-col gap-3.5 lg:sticky lg:top-28 lg:self-start">
           <div className="px-1 pb-1">
             <h3 className="text-sm font-extrabold uppercase tracking-[0.14em] text-navy">
               3 Participações no Balanço Geral
@@ -323,7 +323,7 @@ export const MediaShowcase = forwardRef<MediaShowcaseHandle, MediaShowcaseProps>
               </div>
             );
           })}
-        </div>
+        </aside>
       </div>
     );
   },

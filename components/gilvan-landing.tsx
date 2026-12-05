@@ -759,13 +759,11 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
               </div>
             </Reveal>
 
-            <Reveal>
-              <MediaShowcase
-                ref={mediaShowcaseRef}
-                videos={gilvanMediaVideos}
-                whatsappNumber={gilvan.whatsapp}
-              />
-            </Reveal>
+            <MediaShowcase
+              ref={mediaShowcaseRef}
+              videos={gilvanMediaVideos}
+              whatsappNumber={gilvan.whatsapp}
+            />
           </div>
         </section>
 
