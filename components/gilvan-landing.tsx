@@ -32,6 +32,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { MediaShowcase, type MediaShowcaseHandle } from "./media-showcase";
 import { MobileNav } from "./mobile-nav";
@@ -1014,9 +1015,17 @@ export function GilvanLanding({ initialYear }: { initialYear: number }) {
               Implantodontia, Biomimética e Odontologia Digital no Boqueirão • Santos/SP.
             </p>
           </div>
-          <div className="text-xs text-white/45">
+          <div className="text-xs text-white/45 sm:text-right">
             <p>© {year} {gilvan.name} • {gilvan.cro}</p>
-            <p className="mt-1">Atendimento humanizado com hora marcada.</p>
+            <p className="mt-1">
+              Atendimento humanizado com hora marcada •{" "}
+              <Link
+                href="/politica-de-privacidade"
+                className="text-white/75 underline underline-offset-2 transition hover:text-white"
+              >
+                Política de Privacidade
+              </Link>
+            </p>
           </div>
         </div>
       </footer>

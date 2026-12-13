@@ -4,5 +4,8 @@ import { siteUrl } from "@/lib/site-url";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return siteUrl ? [{ url: siteUrl.href }] : [];
+  return [
+    { url: siteUrl.href },
+    { url: new URL("politica-de-privacidade", siteUrl).href },
+  ];
 }

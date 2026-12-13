@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { CookieBanner } from "@/components/cookie-banner";
 import { gilvan } from "@/data/gilvan";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <style>{".reveal { opacity: 1; transform: none; }"}</style>
         </noscript>
         {children}
+        <CookieBanner />
       </body>
     </html>
   );
